@@ -145,6 +145,7 @@ final class FailoverTest extends TestCase
 
     public function test_a_refusal_is_forgotten_after_the_time_set_for_it(): void
     {
+        $this->freezeSecond();
         config(['atrium-ai.chains.text' => 'gemini,groq', 'atrium-ai.refused_for' => 600]);
         $failures = ['gemini:' => $this->http(403)];
 
@@ -163,6 +164,7 @@ final class FailoverTest extends TestCase
 
     public function test_a_refusal_lasts_an_hour_unless_the_site_says_otherwise(): void
     {
+        $this->freezeSecond();
         $this->forgetConfig('atrium-ai.refused_for');
         config(['atrium-ai.chains.text' => 'gemini,groq']);
         $failures = ['gemini:' => $this->http(403)];
